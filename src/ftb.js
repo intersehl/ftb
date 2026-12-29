@@ -23,14 +23,13 @@ export default class FTB
         var lastName = document.querySelector("input#last-name");
         var gender = document.querySelector('input[name="gender"]:checked');
 
-        for (var [i, h] of FTB.humans.entries())
+        for (var h of FTB.humans)
         {
             if (h.id === id.value)
             {
                 h.firstName = firstName.value;
                 h.lastName = lastName.value;
                 h.gender = gender.value;
-                console.log(FTB.humans);
             }
         }
 
@@ -39,11 +38,22 @@ export default class FTB
 
     static deleteOne()
     {
+        var id = document.querySelector('#humans');
 
+        for (var [i, h] of FTB.humans.entries())
+        {
+            if (h.id === id.value)
+            {
+                FTB.humans.splice(i, 1);
+            }
+        }
+
+        GUI.toggleDeleteForm();
     }
 
     static deleteAll()
     {
-        FTB.data = [];
+        FTB.humans = [];
+        GUI.toggleWipeForm();
     }
 }
