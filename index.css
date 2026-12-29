@@ -1,0 +1,33 @@
+*
+{
+  background-color: rgb(31, 31, 31);
+  color: rgb(204, 204, 204);
+}
+
+body
+{
+  margin: none;
+  padding: none;
+  width: 100dvw;
+  height: 100dvh;
+}
+
+label
+{
+  margin-right: 1dvw;
+}
+
+.form-group
+{
+  margin-block: 1dvh;
+}
+
+input[type="radio"][value="male"]
+{
+  accent-color: rgb(0, 0, 255);
+}
+
+input[type="radio"][value="female"]
+{
+  accent-color: rgb(255, 105, 180);
+}
